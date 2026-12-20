@@ -8,6 +8,7 @@ The landing page (`index.html`) is ready and will display screenshots automatica
 landing-page/
 └── images/
     ├── naomi-ai/           ← Add screenshot.png here (Naomi AI app)
+    ├── clinic-booking-assistant/ ← Add screenshot_1.png and screenshot_2.png (clinic assistant)
     ├── clinic/             ← Add screenshot.png here (Genom Clinic)
     ├── modern-server/      ← Add screenshot.png here (Modern Server)
     ├── games/              ← Add screenshot.png here (I Identify as a Horse)
@@ -32,6 +33,7 @@ If the image doesn't exist, a clean placeholder is shown automatically.
 ## Recommended Screenshots
 
 - **Naomi AI**: The chat UI with a response being streamed
+- **Clinic Booking Assistant**: A cited answer from the fictional clinic guide and an appointment waiting for patient confirmation. Published screenshots use clearly labeled deterministic demo interactions; live Gemini Q&A and booking intent were tested separately.
 - **Genom Clinic**: The main dashboard or patient list
 - **Modern Server**: The server management dashboard with live metrics
 - **Games**: A gameplay moment from I Identify as a Horse

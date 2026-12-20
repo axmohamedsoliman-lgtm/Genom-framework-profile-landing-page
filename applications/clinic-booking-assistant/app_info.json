@@ -1,0 +1,14 @@
+{
+  "name": "Clinic Booking Assistant",
+  "type": "Bilingual AI Receptionist",
+  "description": "An English and Arabic clinic assistant that answers from clinic documents with citations, checks live appointment slots, and creates a booking only after the patient reviews and confirms it. Built with FastAPI, SQLite FTS5, and Gemini-compatible chat models. Educational prototype for a fictional clinic; not for medical advice.",
+  "tags": [
+    "Python",
+    "FastAPI",
+    "Gemini API",
+    "SQLite",
+    "RAG",
+    "Arabic RTL",
+    "Server-Sent Events"
+  ]
+}
