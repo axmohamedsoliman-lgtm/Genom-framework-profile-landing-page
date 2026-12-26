@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Zero-sprite 2D vector character rigging, inverse kinematics, and real-time physics studio powered by Rust/WASM + WebGL2.">
+    <meta name="theme-color" content="#071219">
+    <title>Nahtani Animation Studio | Genom Portfolio</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #071219;
+            --surface: #0e1e25;
+            --surface-soft: #122831;
+            --line: rgba(165, 211, 205, .14);
+            --text: #edf7f4;
+            --muted: #9eb5b4;
+            --accent: #5ce0d3;
+            --pink: #ff5c9e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            min-width: 320px;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 18% 0%, rgba(92, 224, 211, .16), transparent 40rem),
+                var(--bg);
+            color: var(--text);
+            font: 16px/1.65 "Segoe UI", Inter, system-ui, sans-serif;
+        }
+        a { color: inherit; }
+        .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 72px; }
+        .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+        .back:hover { color: var(--accent); }
+        .hero { padding: 62px 0 44px; }
+        .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+        h1 { max-width: 850px; margin: 12px 0 14px; font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.045em; }
+        .lede { max-width: 760px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+        .button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 15px; background: var(--surface); text-decoration: none; font-size: 14px; font-weight: 650; }
+        .button.primary { border-color: transparent; background: var(--accent); color: #04221d; }
+        .button:hover { transform: translateY(-1px); }
+        .section-head { margin: 0 0 20px; }
+        h2 { margin: 0 0 5px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.025em; }
+        .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+        .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        figure { overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+        figure img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0c171c; }
+        figcaption { padding: 13px 15px 15px; color: var(--muted); font-size: 13px; }
+        figcaption strong { display: block; margin-bottom: 3px; color: var(--text); font-size: 14px; }
+        .details { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; margin-top: 42px; }
+        .panel { border: 1px solid var(--line); border-radius: 14px; padding: 23px; background: rgba(14, 30, 37, .82); }
+        .panel p { margin: 0; color: var(--muted); font-size: 14px; }
+        .flow { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+        .flow li { display: flex; gap: 11px; align-items: flex-start; color: #d3e2df; font-size: 14px; }
+        .flow b { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border-radius: 50%; color: #05241f; background: var(--accent); font-size: 12px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .tag { border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; color: #bfcecc; background: var(--surface-soft); font-size: 11px; }
+        @media (max-width: 720px) {
+            .shell { width: min(100% - 28px, 560px); padding-top: 24px; }
+            .hero { padding-top: 47px; }
+            .gallery, .details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <a class="back" href="../../index.html#applications">← Back to applications</a>
+        <header class="hero">
+            <div class="eyebrow">Rust / WASM · WebGL2 · 2D Vector Rigging &amp; Physics</div>
+            <h1>Nahtani Animation Studio</h1>
+            <p class="lede">A zero-sprite 2D vector character rigging, inverse kinematics, and real-time physics studio compiled to WebAssembly. Characters and animations serialize to compact zero-copy <code>rkyv</code> binaries (<code>.naht</code> / <code>.nahta</code>) and run natively in the browser.</p>
+            <div class="actions">
+                <a class="button primary" href="https://axmohamedsoliman-lgtm.github.io/nahtani-showcase/">Launch Live WASM Showcase ↗</a>
+                <a class="button" href="https://github.com/axmohamedsoliman-lgtm/nahtani-showcase">View Showcase Repo ↗</a>
+            </div>
+        </header>
+
+        <section aria-labelledby="gallery-title">
+            <div class="section-head">
+                <h2 id="gallery-title">Studio &amp; Runtime Walkthrough</h2>
+                <p>Procedural anime character ("Sora") compiled through the isolated AI Authoring API and rendered across the live player and studio.</p>
+            </div>
+            <div class="gallery">
+                <figure>
+                    <img src="screenshot_1.png" alt="Live WASM and WebGL2 showcase playing Sora's Hi wave animation">
+                    <figcaption><strong>Live Browser Runtime (NahtaniPlayer)</strong>Plays "Hi!" wave into a living idle loop with Verlet hair noodle strands and soft-body chest/hip physics.</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_2.png" alt="Nahtani Studio Hub launcher">
+                    <figcaption><strong>Nahtani Studio Hub</strong>Unified workspace launching Character Creator, Motion Lab, Character Library, and Animation Library.</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_3.png" alt="Sora loaded inside Nahtani Character Creator">
+                    <figcaption><strong>Character Creator</strong>131-bone rig with unified group outlines, closed-loop polyfills, and outline-immune facial layering.</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshot_4.png" alt="Sora loaded inside Nahtani Motion Lab with timeline keyframes">
+                    <figcaption><strong>Motion Lab</strong>Multi-track keyframe timeline, FABRIK inverse kinematics, and real-time physics evaluation.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="details" aria-label="Project details">
+            <article class="panel">
+                <h2>Architecture Highlights</h2>
+                <p>Built from the ground up in Rust + WebGL2 with zero external runtime dependencies.</p>
+                <ol class="flow">
+                    <li><b>1</b><span><strong>Zero-Copy Binary Pipeline:</strong> Characters (<code>.naht</code>) and animations (<code>.nahta</code>) serialize via <code>rkyv</code>.</span></li>
+                    <li><b>2</b><span><strong>GPU-Accelerated Vector Rendering:</strong> Unified group outlines, ear-clipped polyfills, sticky cloth bindings, and FFD lattice deformation.</span></li>
+                    <li><b>3</b><span><strong>AI Agent Authoring API:</strong> Headless WASM compiler turns structured JSON character/animation recipes into verified binaries.</span></li>
+                </ol>
+            </article>
+            <article class="panel">
+                <h2>Built with</h2>
+                <p>Systems-level graphics, physics, and authoring tooling running at 60 FPS in any modern browser.</p>
+                <div class="tags">
+                    <span class="tag">Rust</span><span class="tag">WebAssembly</span><span class="tag">WebGL2</span>
+                    <span class="tag">rkyv</span><span class="tag">FABRIK IK</span><span class="tag">Verlet Physics</span>
+                    <span class="tag">JavaScript</span><span class="tag">AI Authoring API</span>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
